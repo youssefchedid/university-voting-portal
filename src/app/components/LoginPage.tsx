@@ -22,13 +22,13 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 flex items-center justify-center p-4">
+    <div className="min-h-screen min-h-[100dvh] bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 flex items-center justify-center p-4 safe-area-inset">
       <Card className="w-full max-w-md shadow-xl border-2 border-blue-100 bg-white/95">
-        <CardHeader className="text-center pb-2">
+        <CardHeader className="text-center pb-2 px-4 sm:px-6">
           <div className="mx-auto p-3 bg-gradient-to-br from-blue-600 to-purple-600 rounded-xl w-fit mb-2">
             <GraduationCap className="w-10 h-10 text-white" />
           </div>
-          <CardTitle className="text-2xl bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+          <CardTitle className="text-xl sm:text-2xl bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
             University Voting Portal
           </CardTitle>
           <p className="text-sm text-muted-foreground">Sign in to continue</p>
@@ -51,7 +51,7 @@ export const LoginPage: React.FC = () => {
                   placeholder="Username"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  className="pl-9"
+                  className="pl-9 min-h-[44px] sm:min-h-0"
                   autoComplete="username"
                   autoFocus
                 />
@@ -67,14 +67,14 @@ export const LoginPage: React.FC = () => {
                   placeholder="Password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="pl-9"
+                  className="pl-9 min-h-[44px] sm:min-h-0"
                   autoComplete="current-password"
                 />
               </div>
             </div>
             <Button
               type="submit"
-              className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white"
+              className="w-full min-h-[44px] bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white"
             >
               Sign in
             </Button>

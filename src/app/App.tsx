@@ -17,69 +17,75 @@ function AppContent() {
   const { logout } = useAuth();
 
   return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50">
-        {/* Header */}
-        <header className="bg-white/90 backdrop-blur-sm shadow-md border-b sticky top-0 z-50">
-          <div className="container mx-auto px-4 py-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="p-2 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg">
-                  <GraduationCap className="w-7 h-7 text-white" />
+      <div className="min-h-screen min-h-[100dvh] bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 overflow-x-hidden">
+        {/* Header - responsive for mobile */}
+        <header className="bg-white/90 backdrop-blur-sm shadow-md border-b sticky top-0 z-50 safe-area-inset-top">
+          <div className="container mx-auto px-3 sm:px-4 py-3 sm:py-4">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+                <div className="p-1.5 sm:p-2 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex-shrink-0">
+                  <GraduationCap className="w-6 h-6 sm:w-7 sm:h-7 text-white" />
                 </div>
-                <div>
-                  <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                <div className="min-w-0">
+                  <h1 className="text-lg sm:text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent truncate">
                     University Voting Portal
                   </h1>
-                  <p className="text-sm text-gray-600">Student Tree Dashboard</p>
+                  <p className="text-xs sm:text-sm text-gray-600 hidden sm:block">Student Tree Dashboard</p>
                 </div>
               </div>
 
-              <nav className="flex items-center gap-2">
+              <nav className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                 <Button
                   variant={currentView === 'map' ? 'default' : 'outline'}
                   onClick={() => setCurrentView('map')}
-                  className="gap-2"
+                  size="sm"
+                  className="gap-1 sm:gap-2 min-h-[44px] sm:min-h-0 text-xs sm:text-sm flex-1 sm:flex-none min-w-0"
                 >
-                  <Map className="w-4 h-4" />
-                  Dashboard Map
+                  <Map className="w-4 h-4 flex-shrink-0" />
+                  <span className="hidden sm:inline">Dashboard Map</span>
+                  <span className="sm:hidden">Map</span>
                 </Button>
                 <Button
                   variant={currentView === 'data' ? 'default' : 'outline'}
                   onClick={() => setCurrentView('data')}
-                  className="gap-2"
+                  size="sm"
+                  className="gap-1 sm:gap-2 min-h-[44px] sm:min-h-0 text-xs sm:text-sm flex-1 sm:flex-none min-w-0"
                 >
-                  <Database className="w-4 h-4" />
-                  All Data
+                  <Database className="w-4 h-4 flex-shrink-0" />
+                  <span className="hidden sm:inline">All Data</span>
+                  <span className="sm:hidden">Data</span>
                 </Button>
                 <Button
                   variant={currentView === 'forecast' ? 'default' : 'outline'}
                   onClick={() => setCurrentView('forecast')}
-                  className="gap-2"
+                  size="sm"
+                  className="gap-1 sm:gap-2 min-h-[44px] sm:min-h-0 text-xs sm:text-sm flex-1 sm:flex-none min-w-0"
                 >
-                  <BarChart3 className="w-4 h-4" />
-                  Election Forecast
+                  <BarChart3 className="w-4 h-4 flex-shrink-0" />
+                  <span className="hidden sm:inline">Election Forecast</span>
+                  <span className="sm:hidden">Forecast</span>
                 </Button>
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={logout}
-                  className="gap-1.5 ml-2 border-red-200 text-red-700 hover:bg-red-50 hover:text-red-800"
+                  className="gap-1.5 min-h-[44px] sm:min-h-0 border-red-200 text-red-700 hover:bg-red-50 hover:text-red-800 flex-shrink-0"
                 >
                   <LogOut className="w-4 h-4" />
-                  Log out
+                  <span className="hidden sm:inline">Log out</span>
                 </Button>
               </nav>
             </div>
           </div>
         </header>
 
-        {/* Last updated + manual refresh (no auto-refresh to avoid API limits) */}
+        {/* Last updated + manual refresh */}
         {loadState === 'loaded' && (
-          <div className="flex items-center justify-center gap-4 py-2 px-4 bg-slate-50/80 border-b border-slate-200 text-sm text-slate-600">
-            <span>
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 py-2 px-3 sm:px-4 bg-slate-50/80 border-b border-slate-200 text-xs sm:text-sm text-slate-600">
+            <span className="text-center">
               {lastUpdated ? `Last updated ${lastUpdated.toLocaleTimeString()}` : 'Data loaded'}
             </span>
-            <Button variant="ghost" size="sm" onClick={() => reload()} className="gap-1 h-7 text-slate-600">
+            <Button variant="ghost" size="sm" onClick={() => reload()} className="gap-1 h-8 sm:h-7 text-slate-600 min-h-[44px] sm:min-h-0">
               <RefreshCw className="w-3.5 h-3.5" />
               Refresh now
             </Button>

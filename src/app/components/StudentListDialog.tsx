@@ -83,12 +83,12 @@ export const StudentListDialog: React.FC<StudentListDialogProps> = ({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-5xl h-[90vh] flex flex-col p-0">
+      <DialogContent className="max-w-5xl w-[95vw] sm:w-full max-h-[90dvh] h-[90dvh] sm:h-[90vh] flex flex-col p-0 overflow-hidden">
         {/* Fixed Header Section */}
-        <div className="flex-shrink-0 p-6 border-b bg-white">
+        <div className="flex-shrink-0 p-4 sm:p-6 border-b bg-white overflow-y-auto">
           <DialogHeader>
-            <div className="mb-4">
-              <DialogTitle className="text-2xl">
+            <div className="mb-3 sm:mb-4">
+              <DialogTitle className="text-lg sm:text-2xl">
                 {classNode?.name} - Students
               </DialogTitle>
             </div>
@@ -96,7 +96,7 @@ export const StudentListDialog: React.FC<StudentListDialogProps> = ({
             {classNode && (
               <div className="space-y-3">
                 {/* Overall Stats */}
-                <div className="flex gap-3 text-sm flex-wrap">
+                <div className="flex gap-2 sm:gap-3 text-xs sm:text-sm flex-wrap">
                   <Badge variant="outline" className="text-blue-600 border-blue-300">
                     <User className="w-3 h-3 mr-1" />
                     Total: {classNode.stats.totalStudents}
@@ -166,7 +166,7 @@ export const StudentListDialog: React.FC<StudentListDialogProps> = ({
               placeholder="Search by name or file number..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-10"
+              className="pl-10 min-h-[44px] sm:min-h-0"
             />
             {selectedCategory && (
               <div className="absolute right-3 top-1/2 transform -translate-y-1/2">

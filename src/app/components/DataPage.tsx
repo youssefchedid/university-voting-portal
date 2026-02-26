@@ -111,10 +111,10 @@ export const DataPage: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-col md:flex-row w-full">
-      {/* Filter Sidebar */}
-      <div className="w-80 bg-white border-r shadow-lg overflow-y-auto">
-        <div className="p-6 space-y-6">
+    <div className="flex flex-col md:flex-row w-full min-h-0">
+      {/* Filter Sidebar - full width on mobile, fixed width on desktop */}
+      <div className="w-full md:w-80 flex-shrink-0 bg-white md:border-r shadow-lg overflow-y-auto max-h-[45vh] md:max-h-none">
+        <div className="p-4 sm:p-6 space-y-4 sm:space-y-6">
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-bold text-gray-800 flex items-center gap-2">
               <Filter className="w-5 h-5" />
@@ -236,13 +236,13 @@ export const DataPage: React.FC = () => {
       </div>
 
       {/* Main Content Area */}
-      <div className="flex-1 flex flex-col min-w-0">
-        <div className="p-6 bg-white border-b shrink-0">
-          <h1 className="text-2xl font-bold text-gray-800">All Students Data</h1>
-          <p className="text-sm text-gray-600">Browse and filter all student records</p>
+      <div className="flex-1 flex flex-col min-w-0 overflow-x-hidden">
+        <div className="p-4 sm:p-6 bg-white border-b shrink-0">
+          <h1 className="text-xl sm:text-2xl font-bold text-gray-800">All Students Data</h1>
+          <p className="text-xs sm:text-sm text-gray-600">Browse and filter all student records</p>
         </div>
 
-        <div className="p-6">
+        <div className="p-3 sm:p-6">
           <div className="space-y-3 max-w-6xl mx-auto">
             {filteredStudents.length === 0 ? (
               <div className="text-center py-20 text-gray-500">

@@ -76,8 +76,8 @@ export const UniversityMap: React.FC = () => {
   };
 
   return (
-    <div className="w-full h-screen flex">
-      <div className="flex-1">
+    <div className="w-full flex flex-col md:flex-row min-h-0 h-[60vh] md:h-screen">
+      <div className="flex-1 min-h-[50vh] md:min-h-0">
         <div className="relative w-full h-full">
           <ReactFlow
             nodes={nodes}
@@ -94,10 +94,10 @@ export const UniversityMap: React.FC = () => {
             <Controls />
           </ReactFlow>
 
-          <div className="absolute top-4 left-4 z-10 bg-white/90 border rounded-lg shadow px-3 py-2 flex items-center gap-2">
-            <span className="text-xs font-medium text-gray-600">Section</span>
+          <div className="absolute top-2 left-2 sm:top-4 sm:left-4 z-10 bg-white/95 border rounded-lg shadow px-2 py-1.5 sm:px-3 sm:py-2 flex items-center gap-2">
+            <span className="text-xs font-medium text-gray-600 hidden sm:inline">Section</span>
             <select
-              className="text-xs border rounded px-2 py-1 bg-white"
+              className="text-xs sm:text-sm border rounded px-2 py-2 sm:py-1 bg-white min-h-[44px] sm:min-h-0"
               value={sectionFilter}
               onChange={(e) => setSectionFilter(e.target.value as SectionFilter)}
             >

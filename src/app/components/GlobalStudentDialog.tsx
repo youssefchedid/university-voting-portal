@@ -75,13 +75,13 @@ export const GlobalStudentDialog: React.FC<GlobalStudentDialogProps> = ({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-5xl h-[90vh] flex flex-col p-0">
+      <DialogContent className="max-w-5xl w-[95vw] sm:w-full max-h-[90dvh] h-[90dvh] sm:h-[90vh] flex flex-col p-0 overflow-hidden">
         {/* Fixed Header Section */}
-        <div className="flex-shrink-0 p-6 border-b bg-white">
+        <div className="flex-shrink-0 p-4 sm:p-6 border-b bg-white">
           <DialogHeader>
-            <div className="mb-4">
+            <div className="mb-3 sm:mb-4">
               <div>
-                <DialogTitle className="text-2xl">
+                <DialogTitle className="text-lg sm:text-2xl">
                   {getDialogTitle()}
                 </DialogTitle>
                 <p className="text-sm text-gray-600 mt-1">
@@ -97,14 +97,14 @@ export const GlobalStudentDialog: React.FC<GlobalStudentDialogProps> = ({
               placeholder="Search by name, file number, or major..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-10"
+              className="pl-10 min-h-[44px] sm:min-h-0"
             />
           </div>
         </div>
 
         {/* Scrollable Student List */}
-        <div className="flex-1 overflow-hidden">
-          <ScrollArea className="h-full px-6">
+        <div className="flex-1 min-h-0 overflow-hidden">
+          <ScrollArea className="h-full px-4 sm:px-6">
             <div className="space-y-3 py-4">
               {filteredStudents.length === 0 ? (
                 <div className="text-center py-12 text-gray-500">

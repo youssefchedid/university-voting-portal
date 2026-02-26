@@ -30,13 +30,13 @@ export const StatsSidebar: React.FC<StatsSidebarProps> = ({ onFilterClick }) => 
   });
 
   return (
-    <div className="w-80 bg-white border-l shadow-lg flex flex-col h-full">
-      <div className="p-4 border-b bg-gradient-to-r from-blue-50 to-purple-50">
-        <h2 className="text-lg font-bold text-gray-800">Overview Stats</h2>
+    <div className="w-full md:w-80 flex-shrink-0 bg-white md:border-l shadow-lg flex flex-col max-h-[40vh] md:max-h-none md:h-full overflow-hidden">
+      <div className="p-3 sm:p-4 border-b bg-gradient-to-r from-blue-50 to-purple-50 flex-shrink-0">
+        <h2 className="text-base sm:text-lg font-bold text-gray-800">Overview Stats</h2>
         <p className="text-xs text-gray-600">Click to view details</p>
       </div>
       
-      <ScrollArea className="flex-1 p-4">
+      <ScrollArea className="flex-1 min-h-0 p-3 sm:p-4">
         <div className="space-y-3">
           {/* Total Students */}
           <Card 

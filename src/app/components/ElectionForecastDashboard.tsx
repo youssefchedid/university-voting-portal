@@ -182,10 +182,10 @@ export const ElectionForecastDashboard: React.FC = () => {
   }
 
   return (
-    <div className="container mx-auto p-6 space-y-8">
+    <div className="container mx-auto px-3 sm:px-4 md:p-6 py-4 sm:py-6 space-y-6 sm:space-y-8 max-w-full overflow-x-hidden">
       <div>
-        <h2 className="text-2xl font-bold tracking-tight">Election Forecast & Seat Simulation</h2>
-        <p className="text-muted-foreground">
+        <h2 className="text-xl sm:text-2xl font-bold tracking-tight">Election Forecast & Seat Simulation</h2>
+        <p className="text-sm text-muted-foreground mt-1">
           Live projections from current data. Adjust per-category turnout and FPM share to see
           outcomes.
         </p>
@@ -258,7 +258,7 @@ export const ElectionForecastDashboard: React.FC = () => {
       </Card>
 
       {/* Summary Cards */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
         <SummaryCard label="Total Eligible Voters" value={forecast.totalEligibleVoters} />
         <SummaryCard label="Total Students" value={forecast.totalStudents} />
         <SummaryCard label="Number of Seats" value={forecast.seats} />
@@ -357,12 +357,12 @@ export const ElectionForecastDashboard: React.FC = () => {
       </div>
 
       {/* Class-level table */}
-      <Card>
-        <CardHeader>
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <CardTitle>Class-Level Strategic Table</CardTitle>
+      <Card className="overflow-hidden">
+        <CardHeader className="px-3 sm:px-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+            <CardTitle className="text-base sm:text-lg">Class-Level Strategic Table</CardTitle>
             <Select value={sectionFilter} onValueChange={(v) => setSectionFilter(v)}>
-              <SelectTrigger className="w-[140px]">
+              <SelectTrigger className="w-full sm:w-[140px] min-h-[44px] sm:min-h-0">
                 <SelectValue placeholder="Section" />
               </SelectTrigger>
               <SelectContent>
@@ -378,8 +378,8 @@ export const ElectionForecastDashboard: React.FC = () => {
             </Select>
           </div>
         </CardHeader>
-        <CardContent>
-          <ScrollArea className="w-full">
+        <CardContent className="px-2 sm:px-6">
+          <ScrollArea className="w-full overflow-x-auto">
             <Table>
               <TableHeader>
                 <TableRow>
