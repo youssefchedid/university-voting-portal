@@ -15,6 +15,8 @@ export interface Student {
   voteCategory?: string;
   isVoter?: boolean; // Whether they are a voter
   isAttending?: boolean;
+  /** Mobile number from the sheet "Mobile" column. */
+  mobile?: string;
 }
 
 export interface ClassStats {

@@ -7,7 +7,7 @@ import { Button } from './ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 import { Card, CardContent } from './ui/card';
 import { Badge } from './ui/badge';
-import { Search, Filter, X, FileText, BookOpen, Tag, UserCheck, Vote, User } from 'lucide-react';
+import { Search, Filter, X, FileText, BookOpen, Tag, UserCheck, Vote, User, Smartphone } from 'lucide-react';
 
 type SectionFilterValue = 'All' | string;
 type VoteCategoryFilterValue = 'All' | 'None' | string;
@@ -265,9 +265,17 @@ export const DataPage: React.FC = () => {
                           </div>
                           <div>
                             <div className="font-semibold text-lg">{student.name}</div>
-                            <div className="text-xs text-gray-500 flex items-center gap-1">
-                              <FileText className="w-3 h-3" />
-                              {student.fileNumber}
+                            <div className="text-xs text-gray-500 space-y-0.5">
+                              <div className="flex items-center gap-1">
+                                <FileText className="w-3 h-3" />
+                                {student.fileNumber}
+                              </div>
+                              {student.mobile && (
+                                <div className="flex items-center gap-1">
+                                  <Smartphone className="w-3 h-3" />
+                                  {student.mobile}
+                                </div>
+                              )}
                             </div>
                           </div>
                         </div>

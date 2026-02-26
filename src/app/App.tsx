@@ -1,17 +1,20 @@
 import React, { useState } from 'react';
 import { DataProvider, useData } from './context/DataContext';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import { LoginPage } from './components/LoginPage';
 import { UniversityMap } from './components/UniversityMap';
 import { DataPage } from './components/DataPage';
 import { ElectionForecastDashboard } from './components/ElectionForecastDashboard';
 import { Button } from './components/ui/button';
-import { Map, GraduationCap, Database, Loader2, AlertCircle, RefreshCw, BarChart3 } from 'lucide-react';
+import { Map, GraduationCap, Database, Loader2, AlertCircle, RefreshCw, BarChart3, LogOut } from 'lucide-react';
 import { Toaster } from './components/ui/sonner';
 
 type View = 'map' | 'data' | 'forecast';
 
 function AppContent() {
   const [currentView, setCurrentView] = useState<View>('map');
-  const { loadState, loadError, reload } = useData();
+  const { loadState, loadError, lastUpdated, reload } = useData();
+  const { logout } = useAuth();
 
   return (
       <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50">
@@ -31,7 +34,7 @@ function AppContent() {
                 </div>
               </div>
 
-              <nav className="flex gap-2">
+              <nav className="flex items-center gap-2">
                 <Button
                   variant={currentView === 'map' ? 'default' : 'outline'}
                   onClick={() => setCurrentView('map')}
@@ -56,10 +59,32 @@ function AppContent() {
                   <BarChart3 className="w-4 h-4" />
                   Election Forecast
                 </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={logout}
+                  className="gap-1.5 ml-2 border-red-200 text-red-700 hover:bg-red-50 hover:text-red-800"
+                >
+                  <LogOut className="w-4 h-4" />
+                  Log out
+                </Button>
               </nav>
             </div>
           </div>
         </header>
+
+        {/* Last updated + manual refresh (no auto-refresh to avoid API limits) */}
+        {loadState === 'loaded' && (
+          <div className="flex items-center justify-center gap-4 py-2 px-4 bg-slate-50/80 border-b border-slate-200 text-sm text-slate-600">
+            <span>
+              {lastUpdated ? `Last updated ${lastUpdated.toLocaleTimeString()}` : 'Data loaded'}
+            </span>
+            <Button variant="ghost" size="sm" onClick={() => reload()} className="gap-1 h-7 text-slate-600">
+              <RefreshCw className="w-3.5 h-3.5" />
+              Refresh now
+            </Button>
+          </div>
+        )}
 
         {/* Data load status */}
         {loadState === 'loading' && (
@@ -95,6 +120,18 @@ function AppContent() {
 }
 
 function App() {
+  return (
+    <AuthProvider>
+      <AuthGate />
+    </AuthProvider>
+  );
+}
+
+function AuthGate() {
+  const { isAuthenticated } = useAuth();
+  if (!isAuthenticated) {
+    return <LoginPage />;
+  }
   return (
     <DataProvider>
       <AppContent />

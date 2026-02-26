@@ -9,6 +9,7 @@ interface DataContextType {
   students: Student[];
   loadState: DataLoadState;
   loadError: string | null;
+  lastUpdated: Date | null;
   reload: () => Promise<void>;
   getStudentsByClass: (classId: string) => Student[];
   findStudentByFileNumber: (fileNumber: string) => Student | undefined;
@@ -21,20 +22,26 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const [students, setStudents] = useState<Student[]>([]);
   const [loadState, setLoadState] = useState<DataLoadState>('loading');
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
 
-  const load = React.useCallback(async () => {
-    setLoadState('loading');
-    setLoadError(null);
+  const load = React.useCallback(async (silent = false) => {
+    if (!silent) {
+      setLoadState('loading');
+      setLoadError(null);
+    }
     try {
       const { classes: loadedClasses, students: loadedStudents } = await loadDataFromExcel();
       setClasses(loadedClasses);
       setStudents(loadedStudents);
       setLoadState('loaded');
+      setLastUpdated(new Date());
     } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
-      setLoadError(message);
-      setLoadState('error');
-      console.error('Failed to load data from Excel:', error);
+      if (!silent) {
+        const message = error instanceof Error ? error.message : String(error);
+        setLoadError(message);
+        setLoadState('error');
+      }
+      console.error('Failed to load data:', error);
     }
   }, []);
 
@@ -58,7 +65,8 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         students,
         loadState,
         loadError,
-        reload: load,
+        lastUpdated,
+        reload: () => load(false),
         getStudentsByClass,
         findStudentByFileNumber,
       }}

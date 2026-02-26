@@ -4,7 +4,7 @@ import { useData } from '../context/DataContext';
 import { Input } from './ui/input';
 import { Badge } from './ui/badge';
 import { Button } from './ui/button';
-import { Search, User, FileText, BookOpen, Tag, UserCheck, X, Vote } from 'lucide-react';
+import { Search, User, FileText, BookOpen, Tag, UserCheck, X, Vote, Smartphone } from 'lucide-react';
 import { Student } from '../types';
 import { ScrollArea } from './ui/scroll-area';
 
@@ -150,9 +150,17 @@ const StudentCard: React.FC<{ student: Student }> = ({ student }) => {
             </div>
             <div>
               <div className="font-semibold text-lg">{student.name}</div>
-              <div className="text-xs text-gray-500 flex items-center gap-1">
-                <FileText className="w-3 h-3" />
-                {student.fileNumber}
+              <div className="text-xs text-gray-500 space-y-0.5">
+                <div className="flex items-center gap-1">
+                  <FileText className="w-3 h-3" />
+                  {student.fileNumber}
+                </div>
+                {student.mobile && (
+                  <div className="flex items-center gap-1">
+                    <Smartphone className="w-3 h-3" />
+                    {student.mobile}
+                  </div>
+                )}
               </div>
             </div>
           </div>

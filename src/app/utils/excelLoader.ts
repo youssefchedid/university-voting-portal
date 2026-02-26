@@ -94,7 +94,8 @@ function rowToStudent(
   categoryRaw: string,
   voteCategoryRaw: string,
   isVoterRaw: unknown,
-  isAttendingRaw: unknown
+  isAttendingRaw: unknown,
+  mobileRaw: string
 ): Student | null {
   // Require basic identity + a non-empty Category, but do not restrict
   // Category or VoteCategory to fixed enums. This makes sections and
@@ -108,6 +109,7 @@ function rowToStudent(
 
   const isVoter = normalizeBoolean(isVoterRaw, false);
   const isAttending = normalizeBoolean(isAttendingRaw, false);
+  const mobile = mobileRaw && String(mobileRaw).trim() ? String(mobileRaw).trim() : undefined;
 
   return {
     fileNumber,
@@ -117,6 +119,7 @@ function rowToStudent(
     voteCategory,
     isVoter,
     isAttending,
+    mobile,
   };
 }
 
@@ -151,6 +154,7 @@ async function loadFromGoogleSheets(): Promise<LoadedData> {
   const idxVoteCategory = col('VoteCategory', 'Vote Category');
   const idxIsVoter = col('IsVoter', 'Is Voter');
   const idxIsAttending = col('IsAttending', 'Is Attending');
+  const idxMobile = col('Mobile', 'Phone');
 
   if (idxFileNumber < 0 || idxName < 0 || idxMajor < 0 || idxCategory < 0) {
     throw new Error(
@@ -170,6 +174,7 @@ async function loadFromGoogleSheets(): Promise<LoadedData> {
     const voteCategoryRaw = get(row, idxVoteCategory);
     const isVoterRaw = idxIsVoter >= 0 ? row?.[idxIsVoter] : undefined;
     const isAttendingRaw = idxIsAttending >= 0 ? row?.[idxIsAttending] : undefined;
+    const mobileRaw = get(row, idxMobile);
 
     const student = rowToStudent(
       fileNumber,
@@ -178,7 +183,8 @@ async function loadFromGoogleSheets(): Promise<LoadedData> {
       categoryRaw,
       voteCategoryRaw,
       isVoterRaw,
-      isAttendingRaw
+      isAttendingRaw,
+      mobileRaw
     );
     if (student) students.push(student);
   }
@@ -215,6 +221,7 @@ async function loadFromExcelUrl(): Promise<LoadedData> {
     const voteCategoryRaw = getCell(row, 'VoteCategory', 'Vote Category');
     const isVoterRaw = row['IsVoter'] ?? row['Is Voter'];
     const isAttendingRaw = row['IsAttending'] ?? row['Is Attending'];
+    const mobileRaw = getCell(row, 'Mobile', 'Phone');
 
     const student = rowToStudent(
       fileNumber,
@@ -223,7 +230,8 @@ async function loadFromExcelUrl(): Promise<LoadedData> {
       categoryRaw,
       voteCategoryRaw,
       isVoterRaw,
-      isAttendingRaw
+      isAttendingRaw,
+      mobileRaw
     );
     if (student) students.push(student);
   }
